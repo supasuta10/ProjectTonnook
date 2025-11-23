@@ -1,61 +1,21 @@
-const express = require('express');
+// src/routes/foodmenu.route.js
+import express from "express";
+import FoodMenu from "../model/foodmenu.model.js"; // ปรับ path ตามจริงถ้าจำเป็น
+
 const router = express.Router();
-const FoodMenu = require('../models/foodmenu.model'); // ต้องสร้าง foodmenu.model.js ด้วย
 
-// 📌 GET: ดึงรายการอาหารทั้งหมด
-router.get('/', async (req, res) => {
+// ตัวอย่าง: GET /api/foodmenu
+router.get("/", async (req, res) => {
   try {
-    const foodMenus = await FoodMenu.find();
-    res.json(foodMenus);
+    const items = await FoodMenu.find({ active: true }).lean().exec();
+    res.json({ ok: true, items });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    console.error("GET /api/foodmenu error:", err);
+    res.status(500).json({ ok: false, error: "Internal server error" });
   }
 });
 
-// 📌 POST: เพิ่มเมนูอาหารใหม่
-router.post('/', async (req, res) => {
-  const { name, menuPrice, description } = req.body;
+// ตัวอย่าง route เพิ่มเติม (แก้/ลบได้ตามต้องการ)
+// router.post("/", async (req, res) => { ... });
 
-  if (!name || !menuPrice) {
-    return res.status(400).json({ message: 'ต้องระบุชื่อเมนูและราคา' });
-  }
-
-  const newFoodMenu = new FoodMenu({
-    name,
-    menuPrice,
-    description
-  });
-
-  try {
-    const savedFoodMenu = await newFoodMenu.save();
-    res.status(201).json(savedFoodMenu);
-  } catch (err) {
-    res.status(400).json({ message: err.message });
-  }
-});
-
-// 📌 GET: ดึงข้อมูลเมนูอาหารตาม ID
-router.get('/:id', async (req, res) => {
-  try {
-    const foodMenu = await FoodMenu.findById(req.params.id);
-    if (!foodMenu) return res.status(404).json({ message: 'ไม่พบเมนูอาหาร' });
-
-    res.json(foodMenu);
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-});
-
-// 📌 DELETE: ลบเมนูอาหาร
-router.delete('/:id', async (req, res) => {
-  try {
-    const foodMenu = await FoodMenu.findByIdAndDelete(req.params.id);
-    if (!foodMenu) return res.status(404).json({ message: 'ไม่พบเมนูอาหาร' });
-
-    res.json({ message: 'ลบเมนูอาหารเรียบร้อยแล้ว' });
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-});
-
-module.exports = router;
+export default router;

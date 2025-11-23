@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import Layout from '../Template/Layout';
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Layout from "../Template/Layout";
 
 const History = () => {
   const navigate = useNavigate();
@@ -8,30 +8,79 @@ const History = () => {
 
   useEffect(() => {
     // ดึงข้อมูลจาก localStorage เมื่อโหลดหน้า History
-    const savedBookings = JSON.parse(localStorage.getItem("bookingHistory")) || [];
+    const savedBookings =
+      JSON.parse(localStorage.getItem("bookingHistory")) || [];
     setBookingHistory(savedBookings);
   }, []);
 
   return (
     <Layout>
-      <h1 className="text-4xl font-bold mb-4 text-green-900">ประวัติการจองงาน</h1>
-      {bookingHistory.length > 0 ? (
-        <div className="mt-4">
-          {bookingHistory.map((booking, index) => (
-            <div key={index} className="p-4 border rounded-lg mb-4 bg-gray-100">
-              <h2 className="text-2xl font-semibold">วันที่: {booking.date}</h2>
-              <h3 className="text-xl font-medium mt-2">รายการอาหาร:</h3>
-              <ul className="list-disc list-inside mt-1">
-                {booking.menu.map((item, i) => (
-                  <li key={i} className="text-lg">{item.name} - {item.menuPrice} บาท</li>
+      <div className="max-w-5xl mx-auto px-4 py-6">
+        <h1 className="text-center text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+          ประวัติการจองงาน
+        </h1>
+
+        {bookingHistory.length > 0 ? (
+          <div className="overflow-x-auto">
+            <table className="min-w-full border border-gray-400 text-center text-sm md:text-base">
+              <thead className="bg-gray-200">
+                <tr>
+                  <th className="border border-gray-400 px-4 py-2">วันที่ เดือน ปี</th>
+                  <th className="border border-gray-400 px-4 py-2">สถานที่</th>
+                  <th className="border border-gray-400 px-4 py-2">จำนวนโต๊ะ</th>
+                  <th className="border border-gray-400 px-4 py-2">ราคาต่อโต๊ะ</th>
+                  <th className="border border-gray-400 px-4 py-2">รายการอาหาร</th>
+                </tr>
+              </thead>
+              <tbody>
+                {bookingHistory.map((booking, index) => (
+                  <tr key={index} className="hover:bg-gray-100">
+                    <td className="border border-gray-400 px-4 py-2">
+                      {booking.date}
+                    </td>
+                    <td className="border border-gray-400 px-4 py-2">
+                      {booking.location || "ยังไม่ได้ระบุ"}
+                    </td>
+                    <td className="border border-gray-400 px-4 py-2">
+                      {booking.tableCount || "-"}
+                    </td>
+                    <td className="border border-gray-400 px-4 py-2">
+                      {booking.pricePerTable
+                        ? `${booking.pricePerTable.toLocaleString()}`
+                        : "-"}
+                    </td>
+                    <td className="border border-gray-400 px-4 py-2">
+                      {booking.menu?.length > 0 ? (
+                        <ul className="list-disc list-inside text-left">
+                          {booking.menu.map((item, i) => (
+                            <li key={i}>
+                              {item.name} - {item.menuPrice} บาท
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        "ยังไม่ได้ระบุ"
+                      )}
+                    </td>
+                  </tr>
                 ))}
-              </ul>
-            </div>
-          ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="text-gray-500 text-center">ไม่มีประวัติการจอง</p>
+        )}
+
+        {/* ปุ่มควบคุม */}
+        <div className="mt-6 flex justify-center gap-4">
+          <button
+            onClick={() => navigate("/")}
+            className="px-6 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-700"
+          >
+            กลับหน้าหลัก
+          </button>
         </div>
-      ) : (
-        <p className="text-gray-500">ไม่มีประวัติการจอง</p>
-      )}
+      </div>
     </Layout>
   );
 };

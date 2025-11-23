@@ -1,13 +1,15 @@
-const mongoose = require('mongoose');
+// models/booking.model.js
+import mongoose from "mongoose";
 
-const bookingSchema = new mongoose.Schema({
-  bookingDate: { type: Date, required: true },
-  selectedMenus: [
-    {
-      foodMenuId: { type: mongoose.Schema.Types.ObjectId, ref: 'FoodMenu' },
-      quantity: { type: Number, required: true }
-    }
-  ]
+const BookingSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  phone: String,
+  email: String,
+  eventDate: { type: Date },
+  tableCount: { type: Number, default: 1 },
+  menuPackage: String,
+  status: { type: String, enum: ["pending","confirmed","cancelled"], default: "pending" },
+  createdAt: { type: Date, default: Date.now }
 });
 
-module.exports = mongoose.model('Booking', bookingSchema);
+export default mongoose.model("Booking", BookingSchema);

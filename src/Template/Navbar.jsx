@@ -20,7 +20,7 @@ function Navbar() {
             </NavLink>
           </li>
           <li>
-            <NavLink className="text-white hover:text-[#C8EAD1]" to="/FoodMenu">
+            <NavLink className="text-white hover:text-[#C8EAD1]" to="/MenuSelection">
               รายการอาหาร
             </NavLink>
           </li>

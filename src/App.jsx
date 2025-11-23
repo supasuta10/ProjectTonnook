@@ -9,8 +9,10 @@ import FoodDetail from './Pages/FoodDetail';
 import Date from './Pages/Date';
 import SearchMenu from './Pages/SearchMenu';
 import MenuSelection from './Pages/MenuSelection';
+import Location from './Pages/Location';
 import Detail from './Pages/Detail';
 import History from './Pages/History';
+import Summary from './Pages/Summary';
 
 const App = () => {
   return (
@@ -22,8 +24,10 @@ const App = () => {
         <Route path="/contact" element={<Contact/>} />
         {/* <Route path="*" element={<Notfound/>} /> */}
         <Route path="/food/:id" element={<FoodDetail/>} />
-        <Route path="/search-menu" element={<SearchMenu />} />
+        <Route path="/SearchMenu" element={<SearchMenu />} />
         <Route path="/MenuSelection" element={<MenuSelection />} />
+        <Route path="/Summary" element={<Summary />} />
+        <Route path="/Location" element={<Location />} />
         <Route path="/Detail" element={<Detail />} />
         <Route path="/History" element={<History />}/>
       </Routes>
